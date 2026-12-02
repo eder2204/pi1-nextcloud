@@ -32,6 +32,7 @@ services:
       - nextcloud_data:/var/www/html
     networks:
       - nextcloud-net
+      - proxy
 
 volumes:
   db_data:
@@ -39,3 +40,5 @@ volumes:
 
 networks:
   nextcloud-net:
+  proxy:
+    external: true
