@@ -1,0 +1,45 @@
+services:
+  bookstack-db:
+    image: lscr.io/linuxserver/mariadb:latest
+    container_name: bookstack-db
+    restart: unless-stopped
+    environment:
+      - PUID=1001
+      - PGID=1001
+      - TZ=Europe/Madrid
+      - MYSQL_ROOT_PASSWORD=${DB_ROOT_PASS}
+      - MYSQL_DATABASE=bookstack
+      - MYSQL_USER=bookstack
+      - MYSQL_PASSWORD=${DB_PASS}
+    volumes:
+      - ./db:/config
+    networks:
+      - bookstack-net
+
+  bookstack:
+    image: lscr.io/linuxserver/bookstack:latest
+    container_name: bookstack
+    restart: unless-stopped
+    depends_on:
+      - bookstack-db
+    environment:
+      - PUID=1001
+      - PGID=1001
+      - TZ=Europe/Madrid
+      - APP_URL=https://wiki.novacore.es
+      - APP_KEY=${APP_KEY}
+      - DB_HOST=bookstack-db
+      - DB_PORT=3306
+      - DB_USERNAME=bookstack
+      - DB_PASSWORD=${DB_PASS}
+      - DB_DATABASE=bookstack
+    volumes:
+      - ./config:/config
+    networks:
+      - proxy
+      - bookstack-net
+
+networks:
+  proxy:
+    external: true
+  bookstack-net:
