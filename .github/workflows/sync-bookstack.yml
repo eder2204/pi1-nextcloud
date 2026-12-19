@@ -1,0 +1,19 @@
+name: Sincronizar docs con BookStack
+
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**"]
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Subir docs a BookStack
+        env:
+          BS_URL: ${{ secrets.BS_URL }}
+          BS_TOKEN_ID: ${{ secrets.BS_TOKEN_ID }}
+          BS_TOKEN_SECRET: ${{ secrets.BS_TOKEN_SECRET }}
+        run: python3 scripts/bs_sync.py docs
